@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Home | Redline Atlas</title>
+    <meta name="description" content="Redline Atlas: a beginner-friendly guide to cars, engines, EVs, F1 and the brands behind them.">
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+        crossorigin="anonymous">
+
+   
+    <style>
+        /* 1. Reusable colours for the whole page */
+        :root {
+            --dark: #101216;
+            --panel: #1b1f25;
+            --text: #f2f2f2;
+            --muted: #b8bec7;
+            --red: #e33b32;
+            --gold: #f2b544;
+            --line: #343a43;
+        }
+
+        /* 2. Basic page styling */
+        body {
+            margin: 0;
+            background: var(--dark);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            color: var(--text);
+        }
+
+        /* 3. Navigation bar */
+        .site-header {
+            background: #090a0c;
+            border-bottom: 4px solid var(--red);
+        }
+
+        .logo {
+            color: var(--text);
+            font-weight: 800;
+            letter-spacing: .05em;
+        }
+
+        .logo:hover {
+            color: var(--gold);
+        }
+
+        .navbar .nav-link {
+            color: var(--muted);
+            border-radius: .35rem;
+            padding: .5rem .75rem;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--gold);
+        }
+
+        /* 4. Homepage hero image and text */
+        .hero {
+            min-height: 440px;
+            height: 72vh;
+            max-height: 620px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: #20242a;
+        }
+
+        .hero > img {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, .58);
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding-bottom: 2.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.4rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .hero-text p {
+            max-width: 560px;
+            color: #e0e0e0;
+        }
+
+        /* 5. Statistics row */
+        .stats {
+            background: var(--line);
+        }
+
+        .stats > .col {
+            background: var(--panel);
+            text-align: center;
+            padding: 1.1rem .6rem;
+            border: 1px solid var(--line);
+        }
+
+        .stats strong {
+            display: block;
+            color: var(--gold);
+            font-size: 1.75rem;
+        }
+
+        .stats span {
+            color: var(--muted);
+            font-size: .875rem;
+        }
+
+        /* 6. The five topic cards */
+        .card {
+            --bs-card-bg: var(--panel);
+            --bs-card-color: var(--text);
+            --bs-card-border-color: var(--line);
+            --bs-card-border-radius: .5rem;
+            overflow: hidden;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        a.card {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        a.card:hover {
+            color: var(--text);
+            border-color: var(--red);
+            transform: translateY(-4px);
+        }
+
+        a.card:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .card-img-top {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.1rem;
+        }
+
+        .card-title {
+            color: var(--gold);
+        }
+
+        /* 7. Alternate section background */
+        .section-alt {
+            background: var(--panel);
+        }
+
+        /* 8. Information alert boxes */
+        .alert {
+            border-radius: .35rem;
+        }
+
+        .alert-info {
+            color: #d9f2ff;
+            background: #172a35;
+            border-color: #28516a;
+        }
+
+        .alert-warning {
+            color: #ffe7b4;
+            background: #332a19;
+            border-color: #6b5428;
+        }
+
+        /* 9. Simple history timeline */
+        .timeline {
+            border-left: 3px solid var(--red);
+            margin-left: .5rem;
+            padding-left: 1.25rem;
+        }
+
+        .timeline div {
+            margin-bottom: 1rem;
+        }
+
+        .timeline b {
+            color: var(--gold);
+        }
+
+        /* 10. Footer */
+        .site-footer {
+            margin-top: 1.5rem;
+            background: #090a0c;
+            border-top: 4px solid var(--red);
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        .site-footer a {
+            color: var(--text);
+        }
+
+        /* Small-screen adjustment */
+        @media (max-width: 576px) {
+            .hero {
+                min-height: 420px;
+                height: 70vh;
+            }
+
+            .hero-text {
+                padding-bottom: 1.75rem;
+            }
+
+            .navbar .nav-link {
+                padding: .4rem .55rem;
+                font-size: .9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg container-xxl py-2">
+
+            <a class="navbar-brand logo" href="index.html">REDLINE.ATLAS</a>
+
+            <div class="navbar-nav flex-row flex-wrap justify-content-center justify-content-lg-end ms-auto gap-1">
+                <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+                <a class="nav-link" href="1_Basics.html">Car Basics</a>
+                <a class="nav-link" href="2_Power.html">Engines &amp; EVs</a>
+                <a class="nav-link" href="3_Types.html">Car Types</a>
+                <a class="nav-link" href="4_Brands.html">Brands</a>
+                <a class="nav-link" href="5_F1.html">F1 &amp; Aero</a>
+                <a class="nav-link" href="6_About.html">About</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <img
+            class="img-fluid"
+            src="hero.jpg"
+            alt="Koenigsegg Jesko at the Geneva Motor Show">
+
+        <div class="hero-text container-xxl">
+            <h1>Every car,<br>explained simply.</h1>
+
+            <p>
+                No experience needed. Start from zero and learn how engines,
+                electric cars, supercars and F1 machines really work.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-danger" href="1_Basics.html">Start here</a>
+                <a class="btn btn-outline-warning" href="4_Brands.html">Meet the brands</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATISTICS SECTION -->
+    <div class="stats row row-cols-2 row-cols-lg-4 g-0">
+        <div class="col">
+            <strong>1886</strong>
+            <span>Year Karl Benz patented the first car</span>
+        </div>
+
+        <div class="col">
+            <strong>1.8 s</strong>
+            <span>Fastest F1 pit stop (McLaren, 2023)</span>
+        </div>
+
+        <div class="col">
+            <strong>447 km/h</strong>
+            <span>Koenigsegg Agera RS record, 2017</span>
+        </div>
+
+        <div class="col">
+            <strong>~90%</strong>
+            <span>Of battery energy an EV motor turns into motion</span>
+        </div>
+    </div>
+
+    <!-- PICK A ROAD: FIVE CARDS -->
+    <section class="py-5">
+        <div class="container-xxl">
+            <h2>Pick a road</h2>
+            <p class="lead">Each page opens on its own. Tap a card to explore.</p>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mt-3">
+
+                <!-- CARD 1: CAR BASICS -->
+                <div class="col">
+                    <a class="card h-100" href="1_Basics.html">
+                        <img
+                            class="card-img-top img-fluid"
+                            src="car1.avif"
+                            alt="Yellow Lamborghini driving on a road"
+                            loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Car Basics</h3>
+                            <p class="card-text">
+                                Learn the main parts of a car and how they work together.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- CARD 2: ENGINES AND EVs -->
+                <div class="col">
+                    <a class="card h-100" href="2_Power.html">
+                        <img
+                            class="card-img-top img-fluid"
+                            src="car2.avif"
+                            alt="Close-up view of a high-performance Ferrari engine"
+                            loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Engines &amp; EVs</h3>
+                            <p class="card-text">
+                                Explore petrol engines, electric motors, batteries and how cars get power.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- CARD 3: CAR TYPES -->
+                <div class="col">
+                    <a class="card h-100" href="3_Types.html">
+                        <img
+                            class="card-img-top img-fluid"
+                            src="car3.avif"
+                            alt="A group of high-performance supercars on a road"
+                            loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Car Types</h3>
+                            <p class="card-text">
+                                Discover sedans, SUVs, sports cars, supercars and hypercars.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- CARD 4: BRANDS -->
+                <div class="col">
+                    <a class="card h-100" href="4_Brands.html">
+                        <img
+                            class="card-img-top img-fluid"
+                            src="car4.avif"
+                            alt="Ferrari sports cars displayed in a showroom"
+                            loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Brands</h3>
+                            <p class="card-text">
+                                Meet the manufacturers and stories behind famous car brands.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- CARD 5: FORMULA 1 AND AERODYNAMICS -->
+                <div class="col">
+                    <a class="card h-100" href="5_F1.html">
+                        <img
+                            class="card-img-top img-fluid"
+                            src="car5.avif"
+                            alt="Red Formula One racing car on a circuit"
+                            loading="lazy">
+                        <div class="card-body">
+                            <h3 class="card-title h5">F1 &amp; Aero</h3>
+                            <p class="card-text">
+                                Learn about racing cars, downforce, wings and aerodynamics.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- A CAR IN ONE MINUTE -->
+    <section class="section-alt py-5">
+        <div class="container-xxl">
+            <h2>A car in one minute</h2>
+
+            <p>
+                A car is a machine that turns energy into <b>movement</b>.
+                Petrol cars burn fuel in an engine. Electric cars use a battery
+                and a motor. Either way, the power travels through a gearbox
+                to the wheels, and the tyres grip the road.
+            </p>
+
+            <div class="alert alert-info">
+                <b>In simple words:</b>
+                Energy in → engine or motor makes spinning force → gearbox
+                → wheels push the road → car moves.
+            </div>
+
+            <div class="alert alert-warning mb-0">
+                <b>Did you know?</b>
+                The first car was a three-wheeler. Karl Benz built it in 1886
+                and its engine made less than 1 horsepower.
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK HISTORY -->
+    <section class="py-5">
+        <div class="container-xxl">
+            <h2>A quick history</h2>
+
+            <div class="timeline">
+                <div>
+                    <b>1886</b>
+                    Karl Benz patents the first petrol car.
+                </div>
+
+                <div>
+                    <b>1908</b>
+                    Ford Model T arrives. In 1913 Ford adds the moving assembly line,
+                    so cars get cheaper.
+                </div>
+
+                <div>
+                    <b>1966</b>
+                    Lamborghini Miura puts the engine behind the driver and starts
+                    the supercar age.
+                </div>
+
+                <div>
+                    <b>1997</b>
+                    Toyota Prius becomes the first mass-produced hybrid.
+                </div>
+
+                <div>
+                    <b>2008–2012</b>
+                    Tesla Roadster and Model S make electric cars exciting.
+                </div>
+
+                <div>
+                    <b>2026</b>
+                    F1 gets new rules: lighter cars, 50% electric power, and active aero.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITOR'S PICK -->
+    <section class="section-alt py-5">
+        <div class="container-xxl">
+            <h2>Editor's pick: Koenigsegg</h2>
+            <p>
+                A tiny Swedish company that keeps beating giants.
+                Learn why it is the star of this atlas.
+            </p>
+
+            <a class="btn btn-danger" href="4_Brands.html#koenigsegg">
+                Read the Koenigsegg story
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer py-4">
+        <div class="container-xxl">
+            <p class="mb-0">
+                <b>Redline Atlas</b> — a first HTML &amp; CSS project by Komal.
+                Some card photographs are from Unsplash; other image credits can
+                be listed on the About page.
+                <a href="6_About.html">Credits &amp; links</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

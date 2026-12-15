@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Car Basics | Redline Atlas
+  </title>
+  <meta content="Redline Atlas: a beginner-friendly guide to cars, engines, EVs, F1 and the brands behind them." name="description"/>
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" rel="stylesheet"/>
+  <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Car Basics | Redline Atlas</title>
+
+  <!-- 1. Bootstrap first -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" rel="stylesheet"/>
+
+  
+  <style>
+  
+    :root {
+      --dark: #101216;
+      --panel: #1b1f25;
+      --text: #f2f2f2;
+      --muted: #b8bec7;
+      --red: #e33b32;
+      --gold: #f2b544;
+      --line: #343a43;
+    }
+
+    /* Whole page */
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--gold); }
+    h1, h2, h3 { line-height: 1.2; }
+    p { margin-bottom: 1rem; }
+
+    /* Header and navigation */
+    .site-header {
+      background: #090a0c;
+      border-bottom: 3px solid var(--red);
+    }
+    .logo {
+      color: var(--text) !important;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-decoration: none;
+    }
+    .navbar .nav-link {
+      color: var(--text);
+      border-radius: .35rem;
+      font-size: .92rem;
+      padding: .45rem .65rem;
+    }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      color: var(--gold);
+      background: #20242a;
+    }
+
+    /* Page heading area */
+    .page-hero {
+      background: #20242a;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-hero .lead { color: var(--muted); max-width: 650px; }
+
+    /* Cards */
+    .card {
+      --bs-card-bg: var(--panel);
+      --bs-card-color: var(--text);
+      --bs-card-border-color: var(--line);
+      --bs-card-border-radius: .5rem;
+      overflow: hidden;
+    }
+    .card-body { padding: 1.1rem; }
+
+    /* Photos with captions */
+    figure.photo { margin: 0; background: #252a31; }
+    figure.photo img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    figure.photo figcaption {
+      color: var(--muted);
+      font-size: .82rem;
+      padding: .4rem .65rem;
+    }
+
+    /* Small highlights */
+    .section-alt { background: var(--panel); }
+    .muted { color: var(--muted); }
+    .alert { border-radius: .35rem; }
+    .alert-warning {
+      color: #ffe7b4;
+      background: #332a19;
+      border-color: #6b5428;
+    }
+    ul.tidy { margin: 0 0 1rem 1.25rem; }
+    ul.tidy li { margin-bottom: .4rem; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 1.5rem;
+      background: #090a0c;
+      border-top: 3px solid var(--red);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .site-footer a { color: var(--text); }
+
+    /* Small phones */
+    @media (max-width: 575.98px) {
+      .navbar .nav-link { font-size: .82rem; padding: .35rem .45rem; }
+    }
+  </style>
+</head>
+ </head>
+ <body>
+  <!-- Bootstrap 5.3 handles the grid, spacing, cards, nav links and tables. style.css adds the Redline Atlas look. -->
+  <header class="site-header sticky-top">
+   <nav class="navbar navbar-expand-lg container-xxl py-2">
+    <a class="navbar-brand logo" href="index.html">
+     REDLINE.ATLAS
+    </a>
+    <div class="navbar-nav flex-row flex-wrap justify-content-center justify-content-lg-end ms-auto gap-1">
+     <a class="nav-link" href="index.html">
+      Home
+     </a>
+     <a aria-current="page" class="nav-link active" href="1_Basics.html">
+      Car Basics
+     </a>
+     <a class="nav-link" href="2_Power.html">
+      Engines &amp; EVs
+     </a>
+     <a class="nav-link" href="3_Types.html">
+      Car Types
+     </a>
+     <a class="nav-link" href="4_Brands.html">
+      Brands
+     </a>
+     <a class="nav-link" href="5_F1.html">
+      F1 &amp; Aero
+     </a>
+     <a class="nav-link" href="6_About.html">
+      About
+     </a>
+    </div>
+   </nav>
+  </header>
+  <div class="page-hero py-5">
+   <div class="container-xxl">
+    <h1>
+     Car Basics
+    </h1>
+    <p class="lead">
+     Think of a car like a human body. Once you see that, every part makes sense.
+    </p>
+   </div>
+  </div>
+  <section class="py-5">
+   <div class="container-xxl">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+     <div>
+      <h2>
+       The body analogy
+      </h2>
+      <ul class="tidy">
+       <li>
+        <b>
+         Skeleton
+        </b>
+        = chassis and body
+       </li>
+       <li>
+        <b>
+         Heart
+        </b>
+        = engine or electric motor
+       </li>
+       <li>
+        <b>
+         Legs
+        </b>
+        = transmission, axles and wheels
+       </li>
+       <li>
+        <b>
+         Nerves &amp; brain
+        </b>
+        = wiring and the ECU computer
+       </li>
+       <li>
+        <b>
+         Muscles that cushion
+        </b>
+        = suspension
+       </li>
+       <li>
+        <b>
+         Reflexes that stop you
+        </b>
+        = brakes
+       </li>
+      </ul>
+     </div>
+     <figure class="photo">
+      <img alt="A V8 car engine" class="img-fluid" loading="lazy" src="page2engine.JPG"/>
+      <figcaption>
+       A V8 engine: the heart of many cars
+      </figcaption>
+     </figure>
+    </div>
+   </div>
+  </section>
+  <section class="section-alt py-5">
+   <div class="container-xxl">
+    <h2>
+     The main systems
+    </h2>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Engine
+       </h3>
+       <p>
+        Burns fuel to make spinning power. Pistons move up and down inside cylinders and turn the
+        <b>
+         crankshaft
+        </b>
+        . Spark plugs light the fuel, the water pump and oil pump keep it cool and slippery.
+       </p>
+       <p class="muted">
+        Turbo or supercharger = extra air = extra power.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Transmission
+       </h3>
+       <p>
+        Gearbox, clutch and driveshaft carry power to the wheels. Low gears give strong push, high gears give speed, like a bicycle.
+       </p>
+       <p class="muted">
+        The
+        <b>
+         differential
+        </b>
+        lets the outer wheel spin faster in a turn, because it travels farther.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Suspension
+       </h3>
+       <p>
+        Springs soak up bumps. Shock absorbers stop the car bouncing forever. Control arms and ball joints hold the wheels in place.
+       </p>
+       <p class="muted">
+        Stiff suspension = sharp corners. Soft = comfy ride.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Brakes
+       </h3>
+       <p>
+        Pads squeeze a spinning disc and friction slows you. The
+        <b>
+         ABS
+        </b>
+        pumps the brakes many times a second so the wheels never lock.
+       </p>
+       <p class="muted">
+        Brake fluid carries your foot's push through brake lines.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Steering
+       </h3>
+       <p>
+        Turn the wheel, a rack pushes tie rods, the front wheels turn. Power steering makes it light.
+       </p>
+       <p class="muted">
+        Many cars now use electric power steering.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Electrics
+       </h3>
+       <p>
+        Battery starts the car, alternator recharges it. The
+        <b>
+         ECU
+        </b>
+        is the brain reading sensors. The CAN bus is the wire network they talk on.
+       </p>
+       <p class="muted">
+        A modern car has over 100 million lines of code in some models.
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="py-5">
+   <div class="container-xxl">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+     <div>
+      <h2>
+       Body &amp; chassis
+      </h2>
+      <p>
+       Most cars use a
+       <b>
+        monocoque
+       </b>
+       : body and frame are one strong shell. Trucks use
+       <b>
+        body-on-frame
+       </b>
+       : a ladder frame with a body on top. Supercars use a carbon-fibre tub, very light and very stiff.
+      </p>
+      <p>
+       <b>
+        Crumple zones
+       </b>
+       are front and rear areas built to squash, so the crash energy is used up before it reaches you.
+      </p>
+      <div class="alert alert-warning">
+       <b>
+        Did you know?
+       </b>
+       The three-point seatbelt was invented by Volvo engineer Nils Bohlin in 1959, and Volvo gave the patent away for free.
+      </div>
+     </div>
+     <figure class="photo">
+      <img alt="Koenigsegg carbon fibre bodywork" class="img-fluid" loading="lazy" src="carbonwork.jpg"/>
+      <figcaption>
+       Carbon fibre bodywork on a Koenigsegg
+      </figcaption>
+     </figure>
+    </div>
+   </div>
+  </section>
+  <section class="section-alt py-5">
+   <div class="container-xxl">
+    <h2>
+     Wheels &amp; tyres
+    </h2>
+    <p>
+     The tyre is the only part touching the road, so it decides grip.
+     <b>
+      Slick tyres
+     </b>
+     have no tread for dry racing.
+     <b>
+      Radial tyres
+     </b>
+     on normal cars have grooves that push water away. Softer rubber grips more but wears out faster.
+    </p>
+    <h2 class="mt-5">
+     Words you will hear
+    </h2>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Horsepower (hp)
+       </h3>
+       <p>
+        How much work the engine does per second. Think: how fast you can lift a heavy box.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Torque
+       </h3>
+       <p>
+        The twisting push, like using a spanner. Torque gets you moving, horsepower keeps you fast.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        RPM
+       </h3>
+       <p>
+        Revolutions per minute: how fast the engine spins.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Grip &amp; traction
+       </h3>
+       <p>
+        How well tyres hold the road. More grip = more speed in corners.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        G-force
+       </h3>
+       <p>
+        The push you feel in turns or braking. 1 g is normal gravity.
+       </p>
+      </div>
+     </div>
+     <div class="card h-100">
+      <div class="card-body">
+       <h3>
+        Power-to-weight
+       </h3>
+       <p>
+        Power divided by weight. A light car with less power can beat a heavy one.
+       </p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <footer class="site-footer py-4">
+   <div class="container-xxl">
+    <p>
+     <b>
+      Redline Atlas
+     </b>
+     &mdash; a first HTML &amp; CSS project by Komal. Car photos are credited on the About page and linked to Wikimedia Commons.
+     <a href="about.html">
+      Credits &amp; links
+     </a>
+    </p>
+   </div>
+  </footer>
+ </body>
+</html>
